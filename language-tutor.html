@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Tutor - Aprenda Inglês com IA</title>
+    <link rel="stylesheet" href="tutor-style.css">
+</head>
+<body>
+    <header class="tutor-header">
+        <nav class="header">
+            <div class="logo">
+                <h1>AI Language Tutor</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#chat">Conversar</a></li>
+                <li><a href="#plano">Meu Plano</a></li>
+                <li><a href="#progresso">Progresso</a></li>
+                <li><a href="index.html">Voltar</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Abrir menu">☰</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Seção de Boas-vindas -->
+        <section id="welcome" class="welcome-section">
+            <div class="welcome-content">
+                <h2>Bem-vindo ao seu Tutor de Inglês com IA</h2>
+                <p>Aprenda inglês de forma interativa conversando com uma IA especializada!</p>
+                <div class="features">
+                    <div class="feature-card">
+                        <span class="icon">💬</span>
+                        <h3>Conversação Real</h3>
+                        <p>Pratique conversação em contextos reais</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon">📚</span>
+                        <h3>Plano Personalizado</h3>
+                        <p>Receba um plano de estudos adaptado ao seu nível</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon">✅</span>
+                        <h3>Correção Instantânea</h3>
+                        <p>Feedback imediato sobre seus erros</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon">📊</span>
+                        <h3>Acompanhe seu Progresso</h3>
+                        <p>Veja sua evolução ao longo do tempo</p>
+                    </div>
+                </div>
+                <button onclick="startLearning()" class="btn-primary">Começar Agora</button>
+            </div>
+        </section>
+
+        <!-- Seção de Avaliação Inicial -->
+        <section id="assessment" class="assessment-section hidden">
+            <div class="assessment-content">
+                <h2>Avaliação Inicial</h2>
+                <p>Vamos conhecer você melhor para criar um plano personalizado!</p>
+
+                <form id="assessmentForm" class="assessment-form">
+                    <div class="form-group">
+                        <label>Qual é o seu nome?</label>
+                        <input type="text" id="userName" required placeholder="Seu nome">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Qual é o seu nível atual de inglês?</label>
+                        <select id="userLevel" required>
+                            <option value="">Selecione...</option>
+                            <option value="beginner">Iniciante (A1-A2)</option>
+                            <option value="intermediate">Intermediário (B1-B2)</option>
+                            <option value="advanced">Avançado (C1-C2)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Qual é o seu objetivo principal?</label>
+                        <select id="userGoal" required>
+                            <option value="">Selecione...</option>
+                            <option value="travel">Viagem</option>
+                            <option value="work">Trabalho/Negócios</option>
+                            <option value="study">Estudos/Acadêmico</option>
+                            <option value="conversation">Conversação Geral</option>
+                            <option value="exam">Preparação para Exames</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quanto tempo pode dedicar por dia?</label>
+                        <select id="userTime" required>
+                            <option value="">Selecione...</option>
+                            <option value="15">15 minutos</option>
+                            <option value="30">30 minutos</option>
+                            <option value="60">1 hora</option>
+                            <option value="120">2+ horas</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Gerar Meu Plano</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Seção do Plano de Estudos -->
+        <section id="plano" class="plan-section hidden">
+            <div class="plan-content">
+                <h2>Seu Plano de Estudos Personalizado</h2>
+                <div id="studyPlan" class="study-plan"></div>
+                <button onclick="showChat()" class="btn-primary">Começar a Conversar</button>
+            </div>
+        </section>
+
+        <!-- Seção do Chat -->
+        <section id="chat" class="chat-section hidden">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>Conversa com seu Tutor IA</h3>
+                    <div class="chat-controls">
+                        <button onclick="showPlan()" class="btn-secondary">Ver Plano</button>
+                        <button onclick="resetChat()" class="btn-secondary">Nova Conversa</button>
+                    </div>
+                </div>
+
+                <div id="chatMessages" class="chat-messages"></div>
+
+                <div class="chat-input-container">
+                    <textarea
+                        id="userInput"
+                        placeholder="Digite sua mensagem em inglês..."
+                        rows="3"
+                    ></textarea>
+                    <button onclick="sendMessage()" class="btn-send">Enviar</button>
+                </div>
+
+                <div class="chat-tips">
+                    <p><strong>Dica:</strong> Tente responder em inglês. O tutor irá corrigir seus erros e ajudá-lo a melhorar!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Progresso -->
+        <section id="progresso" class="progress-section hidden">
+            <div class="progress-content">
+                <h2>Seu Progresso</h2>
+                <div id="progressData" class="progress-data">
+                    <div class="stat-card">
+                        <h3 id="totalMessages">0</h3>
+                        <p>Mensagens Enviadas</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="correctionsCount">0</h3>
+                        <p>Correções Recebidas</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="studyDays">1</h3>
+                        <p>Dias de Estudo</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="currentLevel">-</h3>
+                        <p>Nível Atual</p>
+                    </div>
+                </div>
+
+                <div class="recent-corrections">
+                    <h3>Correções Recentes</h3>
+                    <div id="correctionsList" class="corrections-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="tutor-agent.js"></script>
+</body>
+</html>
